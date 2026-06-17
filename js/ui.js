@@ -133,16 +133,37 @@ const UI = (() => {
   function init(onChange) {
     _onChange = onChange;
 
-    // 語系切換
+    // 語系下拉選單
+    const langLabels   = { 'zh-TW': '繁中', 'en': 'EN', 'ja': '日' };
+    const langToggle   = document.getElementById('lang-toggle');
+    const langSwitcher = document.getElementById('lang-switcher');
+
+    function updateLangToggle() {
+      langToggle.textContent = (langLabels[I18n.getLang()] || I18n.getLang()) + ' ▾';
+    }
+
+    langToggle.addEventListener('click', e => {
+      e.stopPropagation();
+      langSwitcher.classList.toggle('open');
+    });
+
+    document.addEventListener('click', () => langSwitcher.classList.remove('open'));
+
     document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.addEventListener('click', () => I18n.setLang(btn.dataset.lang));
+      btn.addEventListener('click', () => {
+        I18n.setLang(btn.dataset.lang);
+        langSwitcher.classList.remove('open');
+      });
     });
 
     // 語系變更 → 更新動態文字
     window.addEventListener('langchange', () => {
+      updateLangToggle();
       updateConstraintUI(getParams());
       updatePlayBtn();
     });
+
+    updateLangToggle();
 
     // 參數輸入觸發重建
     const rebuildIds = ['module', 'sun-teeth', 'planet-teeth', 'planet-count', 'pressure-angle', 'thickness', 'shaft-hole-sun', 'shaft-hole-planet'];
