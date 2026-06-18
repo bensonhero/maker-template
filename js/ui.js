@@ -243,11 +243,12 @@ const UI = (() => {
     });
 
     // STL 匯出
-    document.querySelectorAll('.btn-export').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!_meshes) return;
-        STLExport.exportPart(btn.dataset.part, _meshes);
-      });
+    document.getElementById('btn-export').addEventListener('click', () => {
+      if (!_meshes) return;
+      const selected = Array.from(
+        document.querySelectorAll('#export-checks input[type="checkbox"]:checked')
+      ).map(cb => cb.dataset.exportPart);
+      STLExport.exportSelected(selected, _meshes);
     });
 
     // 初始更新

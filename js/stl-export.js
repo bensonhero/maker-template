@@ -118,6 +118,34 @@ const STLExport = (() => {
     URL.revokeObjectURL(url);
   }
 
+  // 匯出勾選的零件（單件直接下載，多件合併為一個 STL）
+  function exportSelected(parts, meshes) {
+    if (parts.length === 0) return;
+
+    meshes.ringMesh.updateMatrixWorld(true);
+    meshes.sunMesh.updateMatrixWorld(true);
+    meshes.carrierGroup.updateMatrixWorld(true);
+
+    const meshList = [];
+    parts.forEach(part => {
+      if (part === 'sun')     meshList.push(meshes.sunMesh);
+      if (part === 'planet' && meshes.planetMeshes.length > 0) meshList.push(...meshes.planetMeshes);
+      if (part === 'ring')    meshList.push(meshes.ringMesh);
+      if (part === 'carrier') meshList.push(meshes.carrierMesh);
+    });
+
+    if (meshList.length === 0) return;
+
+    const singleNames = { sun: 'sun_gear.stl', planet: 'planet_gear.stl', ring: 'ring_gear.stl', carrier: 'carrier.stl' };
+    const filename = parts.length === 1 ? singleNames[parts[0]] : 'gear_assembly.stl';
+
+    const buf = meshList.length === 1
+      ? meshToSTL(meshList[0])
+      : mergeMeshesToSTL(meshList);
+
+    if (buf) download(buf, filename);
+  }
+
   // 主要介面：匯出指定零件
   function exportPart(part, meshes) {
     let buf, filename;
@@ -134,9 +162,10 @@ const STLExport = (() => {
       case 'planet': {
         const planetMeshes = meshes.planetMeshes;
         if (planetMeshes.length === 0) return;
-        // 只匯出第一個行星（其餘相同）
-        buf = meshToSTL(planetMeshes[0]);
-        filename = 'planet_gear.stl';
+        buf = planetMeshes.length === 1
+          ? meshToSTL(planetMeshes[0])
+          : mergeMeshesToSTL(planetMeshes);
+        filename = 'planet_gears.stl';
         break;
       }
       case 'ring':
@@ -164,5 +193,5 @@ const STLExport = (() => {
     if (buf) download(buf, filename);
   }
 
-  return { exportPart };
+  return { exportPart, exportSelected };
 })();

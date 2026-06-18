@@ -168,13 +168,13 @@
         <!-- 匯出 -->
         <section class="param-section">
           <h2 data-i18n="section_export">匯出 STL</h2>
-          <div class="export-buttons">
-            <button class="btn btn-export" data-part="sun" data-i18n="export_sun">太陽齒輪</button>
-            <button class="btn btn-export" data-part="planet" data-i18n="export_planet">行星齒輪</button>
-            <button class="btn btn-export" data-part="ring" data-i18n="export_ring">環齒輪</button>
-            <button class="btn btn-export" data-part="carrier" data-i18n="export_carrier">行星架</button>
-            <button class="btn btn-export btn-full" data-part="all" data-i18n="export_all">完整組合</button>
+          <div id="export-checks">
+            <label><input type="checkbox" data-export-part="sun" checked /> <span data-i18n="export_sun">太陽齒輪</span></label>
+            <label><input type="checkbox" data-export-part="planet" checked /> <span data-i18n="export_planet">行星齒輪</span></label>
+            <label><input type="checkbox" data-export-part="ring" checked /> <span data-i18n="export_ring">環齒輪</span></label>
+            <label><input type="checkbox" data-export-part="carrier" checked /> <span data-i18n="export_carrier">行星架</span></label>
           </div>
+          <button id="btn-export" class="btn btn-primary btn-full" data-i18n="btn_export">↓ 匯出 STL</button>
         </section>
 
       </div>

@@ -346,8 +346,28 @@ input[type="range"] {
 .si-output { color: var(--text); font-weight: 500; }
 .anim-buttons .btn { flex: 1; }
 
-.export-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.export-buttons .btn-full { grid-column: 1 / -1; }
+#export-checks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+#export-checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: var(--input-bg);
+  transition: border-color 0.15s, background 0.15s;
+  user-select: none;
+}
+#export-checks label:hover { border-color: var(--accent); background: var(--accent-light); }
+#export-checks input[type="checkbox"] { accent-color: var(--accent); flex-shrink: 0; }
 
 #anim-speed-val {
   width: 52px;
