@@ -19,12 +19,13 @@ const UI = (() => {
     const thickness = parseFloat(document.getElementById('thickness').value) || 10;
     const holeSun    = parseFloat(document.getElementById('shaft-hole-sun').value)    || 0;
     const holePlanet = parseFloat(document.getElementById('shaft-hole-planet').value) || 0;
+    const backlash   = parseFloat(document.getElementById('backlash').value)  ?? 0.2;
     const fixed     = document.querySelector('input[name="fixed"]:checked')?.value || 'ring';
     const rpm       = parseFloat(document.getElementById('anim-speed').value) || 30;
     const speed     = rpm * Math.PI / 30;   // RPM → rad/s
 
     const { Zr, valid, errors } = GearMath.planetaryConstraints(Zs, Zp, N);
-    return { m, Zs, Zp, Zr, N, alpha_deg, thickness, holeSun, holePlanet, fixed, speed, valid, errors };
+    return { m, Zs, Zp, Zr, N, alpha_deg, thickness, holeSun, holePlanet, backlash, fixed, speed, valid, errors };
   }
 
   // ── 速度 / 減速比表格 ────────────────────────────────────────────
@@ -166,7 +167,7 @@ const UI = (() => {
     updateLangToggle();
 
     // 參數輸入觸發重建
-    const rebuildIds = ['module', 'sun-teeth', 'planet-teeth', 'planet-count', 'pressure-angle', 'thickness', 'shaft-hole-sun', 'shaft-hole-planet'];
+    const rebuildIds = ['module', 'sun-teeth', 'planet-teeth', 'planet-count', 'pressure-angle', 'thickness', 'shaft-hole-sun', 'shaft-hole-planet', 'backlash'];
     rebuildIds.forEach(id => {
       document.getElementById(id).addEventListener('change', () => triggerRebuild());
       document.getElementById(id).addEventListener('input', () => {

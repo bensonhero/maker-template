@@ -12,6 +12,7 @@ const GearScene = (() => {
   let currentView = '3d';
   let animFrameId = null;
   let viewHalfH = 80;  // 正交相機半高（世界單位）
+  let _cameraInitialized = false;
 
   function init(canvas) {
     // Renderer
@@ -120,13 +121,16 @@ const GearScene = (() => {
     gearGroup.visible = (currentView !== '2d');
     scene.add(gearGroup);
 
-    // 自動調整正交視野大小以容納齒輪組
-    meshes.ringMesh.geometry.computeBoundingSphere();
-    viewHalfH = (meshes.ringMesh.geometry.boundingSphere?.radius || 60) * 1.35;
-    camera.zoom = 1;
-    resize();
-    controls.target.set(0, 0, 0);
-    controls.update();
+    // 首次建立時自動調整視野；後續參數變更保留使用者的縮放與位置
+    if (!_cameraInitialized) {
+      meshes.ringMesh.geometry.computeBoundingSphere();
+      viewHalfH = (meshes.ringMesh.geometry.boundingSphere?.radius || 60) * 1.35;
+      camera.zoom = 1;
+      resize();
+      controls.target.set(0, 0, 0);
+      controls.update();
+      _cameraInitialized = true;
+    }
   }
 
   // 2D / 3D 視圖切換

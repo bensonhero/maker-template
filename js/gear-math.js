@@ -34,11 +34,12 @@ const GearMath = (() => {
   }
 
   // ── 單齒輪廓（右→頂弧→左→根弧，CCW） ───────────────────────────
-  function toothProfile(gp, segments = 16) {
+  function toothProfile(gp, segments = 16, backlash = 0) {
     const { Z, rb, ra, rf, r, alpha } = gp;
     const toothAngle = 2 * Math.PI / Z;
     const inv_alpha  = Math.tan(alpha) - alpha;
-    const halfTooth  = Math.PI / (2 * Z) + inv_alpha;
+    // backlash / (4*r)：每齒每側縮退量，使兩齒輪合計間隙 = backlash
+    const halfTooth  = Math.PI / (2 * Z) + inv_alpha - backlash / (4 * r);
 
     // 漸開線參數範圍：從 max(rf,rb) 到 ra
     // 當 rf < rb 時（Z < ~42，壓力角20°），漸開線從基圓 rb 開始，
@@ -93,10 +94,10 @@ const GearMath = (() => {
   }
 
   // ── 完整齒輪輪廓（所有齒旋轉拼接） ─────────────────────────────
-  function buildGearProfile(gp, segments = 16) {
+  function buildGearProfile(gp, segments = 16, backlash = 0) {
     const { Z } = gp;
     const toothAngle = 2 * Math.PI / Z;
-    const oneTooth   = toothProfile(gp, segments);
+    const oneTooth   = toothProfile(gp, segments, backlash);
     const profile    = [];
 
     for (let i = 0; i < Z; i++) {
@@ -112,9 +113,9 @@ const GearMath = (() => {
   // ── 環齒輪輪廓（透過徑向反射外齒輪輪廓得到） ────────────────────
   // 外齒輪在節圓 r 以外的部分 → 映射到 r 以內（齒頂向內）
   // 公式：新距離 = 2r - 原距離（透過節圓徑向反射）
-  function buildRingGearProfile(m, Zr, alpha_deg, segments) {
+  function buildRingGearProfile(m, Zr, alpha_deg, segments, backlash = 0) {
     const gp  = gearParams(m, Zr, alpha_deg);
-    const ext = buildGearProfile(gp, segments);
+    const ext = buildGearProfile(gp, segments, backlash);
     return ext.map(p => {
       const d = Math.hypot(p.x, p.y);
       if (d < 1e-6) return { x: p.x, y: p.y };

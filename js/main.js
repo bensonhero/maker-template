@@ -22,6 +22,7 @@
         thickness:     params.thickness,
         holeSun:       params.holeSun,
         holePlanet:    params.holePlanet,
+        backlash:      params.backlash,
         wallThickness: 0,
         toothSegments: 18
       });
